@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto: Robótica e Mapas Conceituais no Ensino de Ciências</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A single-page application with a fixed sidebar for navigation and a main content area. This thematic structure allows users to explore the research proposal in a non-linear way, jumping directly to sections of interest like Methodology or Timeline. This is more engaging and user-friendly than a traditional, linear document, facilitating quick access to key information. Interactions are focused on clarifying complex sections like the methodology (via tabs) and visualizing the project plan (via an interactive Gantt chart). -->
+    <!-- Visualization & Content Choices: 
+        - Overview: Goal: Inform. Method: Key stats cards for quick scanning. Interaction: Static. Justification: Provides immediate context.
+        - Methodology: Goal: Organize/Explain Process. Method: HTML/CSS based interactive tabs. Interaction: Clicking a phase reveals its details. Justification: Breaks down a complex process into digestible, user-controlled steps.
+        - Timeline: Goal: Show Change over time. Method: Interactive Gantt-style horizontal bar chart. Library: Chart.js (Canvas). Interaction: Hover tooltips for details. Justification: Provides a clear, professional visualization of the project schedule.
+        - Expected Results: Goal: Organize. Method: HTML/JS accordion list. Interaction: Clicking a result expands to show details. Justification: Presents a clean list while allowing users to delve deeper into specific outcomes. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+        .nav-link.active {
+            background-color: #3B82F6;
+            color: white;
+            font-weight: 600;
+        }
+        .tab-button.active {
+            border-bottom-color: #3B82F6;
+            color: #3B82F6;
+            font-weight: 600;
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-content.open {
+            max-height: 500px;
+            transition: max-height 0.5s ease-in;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 smooth-scroll">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <aside class="w-full md:w-64 bg-white md:border-r border-stone-200 p-6 sticky top-0 h-auto md:h-screen">
+            <h1 class="text-xl font-bold text-blue-600 mb-8">Projeto Integrador</h1>
+            <nav id="navbar" class="space-y-2">
+                <a href="#visao-geral" class="nav-link block px-4 py-2.5 text-sm font-medium text-stone-600 rounded-lg hover:bg-blue-500 hover:text-white transition-colors duration-200">Visão Geral</a>
+                <a href="#justificativa" class="nav-link block px-4 py-2.5 text-sm font-medium text-stone-600 rounded-lg hover:bg-blue-500 hover:text-white transition-colors duration-200">Problema e Justificativa</a>
+                <a href="#objetivos" class="nav-link block px-4 py-2.5 text-sm font-medium text-stone-600 rounded-lg hover:bg-blue-500 hover:text-white transition-colors duration-200">Objetivos</a>
+                <a href="#metodologia" class="nav-link block px-4 py-2.5 text-sm font-medium text-stone-600 rounded-lg hover:bg-blue-500 hover:text-white transition-colors duration-200">Metodologia</a>
+                <a href="#cronograma" class="nav-link block px-4 py-2.5 text-sm font-medium text-stone-600 rounded-lg hover:bg-blue-500 hover:text-white transition-colors duration-200">Cronograma</a>
+                <a href="#resultados" class="nav-link block px-4 py-2.5 text-sm font-medium text-stone-600 rounded-lg hover:bg-blue-500 hover:text-white transition-colors duration-200">Resultados Esperados</a>
+                <a href="#equipe" class="nav-link block px-4 py-2.5 text-sm font-medium text-stone-600 rounded-lg hover:bg-blue-500 hover:text-white transition-colors duration-200">Equipe e Contato</a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 p-6 md:p-10">
+            <section id="visao-geral" class="mb-16 min-h-[80vh] flex flex-col justify-center">
+                <span class="text-blue-600 font-semibold mb-2">PROJETO DE PESQUISA</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Conectando Saberes: Robótica e Mapas Conceituais para Divulgação Científica</h2>
+                <p class="text-lg text-stone-600 max-w-3xl mb-8">
+                    Uma proposta de pesquisa-ação para integrar ferramentas tecnológicas e cognitivas no ensino de ciências em um Clube de Ciências, visando potencializar o aprendizado, o engajamento e a capacidade de comunicação científica dos estudantes.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl">
+                    <div class="bg-white p-5 rounded-lg border border-stone-200">
+                        <h3 class="font-bold text-lg">🚀 Ferramentas</h3>
+                        <p class="text-stone-600 text-sm">Robótica Educacional e Mapas Conceituais Digitais.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-lg border border-stone-200">
+                        <h3 class="font-bold text-lg">👥 Público-Alvo</h3>
+                        <p class="text-stone-600 text-sm">Estudantes do ensino fundamental II e médio participantes de um Clube de Ciências.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-lg border border-stone-200">
+                        <h3 class="font-bold text-lg">⏳ Duração</h3>
+                        <p class="text-stone-600 text-sm">12 meses.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="justificativa" class="mb-16">
+                <h2 class="text-3xl font-bold mb-6">Problema e Justificativa</h2>
+                <div class="space-y-4 max-w-4xl text-stone-700">
+                    <p>
+                        O ensino de ciências tradicional frequentemente enfrenta desafios para engajar os alunos e conectar conceitos abstratos com o mundo real. A divulgação científica, por sua vez, exige não apenas o conhecimento, mas a habilidade de comunicá-lo de forma clara e estruturada. Este projeto parte da premissa de que a aprendizagem significativa e a comunicação eficaz do conhecimento científico podem ser potencializadas pela integração de metodologias ativas e ferramentas digitais.
+                    </p>
+                    <p>
+                        A <span class="font-semibold text-blue-600">robótica educacional</span> oferece uma abordagem "mão na massa" que materializa conceitos de física, matemática e lógica, promovendo a resolução de problemas e o trabalho em equipe. Simultaneamente, os <span class="font-semibold text-blue-600">mapas conceituais</span>, como ferramenta de organização do conhecimento, auxiliam os alunos a estruturar o pensamento, identificar relações entre conceitos e visualizar o conhecimento de forma sistêmica. A união dessas duas ferramentas em um Clube de Ciências cria um ambiente fértil para investigar como essa sinergia impacta o aprendizado e a capacidade dos alunos de se tornarem divulgadores da ciência.
+                    </p>
+                </div>
+            </section>
+
+            <section id="objetivos" class="mb-16">
+                <h2 class="text-3xl font-bold mb-6">Objetivos da Pesquisa</h2>
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl">
+                    <div class="bg-white p-6 rounded-lg border border-stone-200">
+                        <h3 class="text-xl font-bold mb-3 text-blue-600">Objetivo Geral</h3>
+                        <p class="text-stone-700">
+                            Analisar as contribuições da integração da robótica educacional e dos mapas conceituais para o desenvolvimento de competências científicas e comunicacionais de estudantes em um Clube de Ciências.
+                        </p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg border border-stone-200">
+                        <h3 class="text-xl font-bold mb-3 text-blue-600">Objetivos Específicos</h3>
+                        <ul class="list-disc list-inside space-y-2 text-stone-700">
+                            <li>Implementar oficinas temáticas que combinem a montagem e programação de robôs com a criação de mapas conceituais.</li>
+                            <li>Avaliar o impacto da metodologia no aprendizado de conceitos científicos específicos.</li>
+                            <li>Verificar o desenvolvimento da habilidade de argumentação e organização lógica do pensamento.</li>
+                            <li>Fomentar a produção de materiais de divulgação científica pelos próprios alunos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="metodologia" class="mb-16">
+                <h2 class="text-3xl font-bold mb-2">Metodologia Interativa</h2>
+                <p class="text-stone-600 max-w-3xl mb-8">
+                    O projeto seguirá uma abordagem de pesquisa-ação, dividida em quatro fases interconectadas. Clique em cada fase para explorar os detalhes das atividades, ferramentas e métodos de avaliação.
+                </p>
+                <div class="border-b border-stone-200 mb-6">
+                    <nav id="methodology-tabs" class="-mb-px flex space-x-6" aria-label="Tabs">
+                        <button class="tab-button active whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" data-tab="1">Fase 1: Diagnóstico</button>
+                        <button class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-stone-500 hover:text-blue-600" data-tab="2">Fase 2: Intervenção</button>
+                        <button class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-stone-500 hover:text-blue-600" data-tab="3">Fase 3: Análise</button>
+                        <button class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-stone-500 hover:text-blue-600" data-tab="4">Fase 4: Divulgação</button>
+                    </nav>
+                </div>
+                <div id="methodology-content" class="bg-white p-6 rounded-lg border border-stone-200 max-w-4xl">
+                    <div class="tab-content" data-tab-content="1">
+                        <h3 class="font-bold text-lg mb-2">Fase 1: Diagnóstico e Planejamento (Meses 1-2)</h3>
+                        <p class="text-stone-700">Nesta fase inicial, o foco é compreender o conhecimento prévio dos alunos e planejar as intervenções. Serão aplicados questionários e elaborados os primeiros mapas conceituais para estabelecer uma linha de base sobre os temas científicos a serem abordados.</p>
+                        <ul class="mt-4 space-y-2">
+                            <li class="flex items-start"><span class="bg-blue-100 text-blue-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Atividade</span> Aplicação de questionários diagnósticos.</li>
+                            <li class="flex items-start"><span class="bg-green-100 text-green-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Ferramenta</span> Coggle.it ou similar para mapas conceituais iniciais.</li>
+                             <li class="flex items-start"><span class="bg-yellow-100 text-yellow-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Avaliação</span> Análise qualitativa dos mapas e dados dos questionários.</li>
+                        </ul>
+                    </div>
+                    <div class="tab-content hidden" data-tab-content="2">
+                        <h3 class="font-bold text-lg mb-2">Fase 2: Intervenção Pedagógica (Meses 3-8)</h3>
+                        <p class="text-stone-700">O coração do projeto. Os alunos participarão de oficinas semanais onde construirão e programarão robôs para resolver desafios ligados a um tema científico (ex: botânica, energias renováveis). Ao final de cada módulo temático, eles atualizarão e complexificarão seus mapas conceituais, conectando a teoria à prática robótica.</p>
+                        <ul class="mt-4 space-y-2">
+                            <li class="flex items-start"><span class="bg-blue-100 text-blue-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Atividade</span> Oficinas temáticas de robótica.</li>
+                            <li class="flex items-start"><span class="bg-green-100 text-green-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Ferramenta</span> Kits de robótica (ex: Lego Mindstorms, Arduino) e software de mapas conceituais.</li>
+                             <li class="flex items-start"><span class="bg-yellow-100 text-yellow-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Avaliação</span> Observação participante, análise da evolução dos mapas e portfólios dos projetos robóticos.</li>
+                        </ul>
+                    </div>
+                    <div class="tab-content hidden" data-tab-content="3">
+                        <h3 class="font-bold text-lg mb-2">Fase 3: Análise dos Dados (Meses 9-10)</h3>
+                        <p class="text-stone-700">Com o fim das intervenções, os dados coletados serão sistematicamente analisados. Serão comparados os mapas conceituais iniciais e finais, utilizando métricas como complexidade e número de proposições corretas. As observações e produções dos alunos também serão codificadas e analisadas qualitativamente.</p>
+                        <ul class="mt-4 space-y-2">
+                            <li class="flex items-start"><span class="bg-blue-100 text-blue-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Atividade</span> Comparação de mapas conceituais (pré e pós).</li>
+                            <li class="flex items-start"><span class="bg-green-100 text-green-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Ferramenta</span> Software de análise qualitativa (opcional) e rubricas de avaliação.</li>
+                             <li class="flex items-start"><span class="bg-yellow-100 text-yellow-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Avaliação</span> Análise de conteúdo e estatística descritiva dos dados dos mapas.</li>
+                        </ul>
+                    </div>
+                    <div class="tab-content hidden" data-tab-content="4">
+                        <h3 class="font-bold text-lg mb-2">Fase 4: Divulgação Científica (Meses 11-12)</h3>
+                        <p class="text-stone-700">Os alunos, agora protagonistas, utilizarão seus robôs e mapas conceituais para criar materiais de divulgação científica. O projeto culminará em uma feira de ciências interna, onde apresentarão seus trabalhos para a comunidade escolar, completando o ciclo da pesquisa-ação e da comunicação científica.</p>
+                        <ul class="mt-4 space-y-2">
+                            <li class="flex items-start"><span class="bg-blue-100 text-blue-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Atividade</span> Criação de vídeos, pôsteres e apresentações.</li>
+                            <li class="flex items-start"><span class="bg-green-100 text-green-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Ferramenta</span> Robôs e mapas conceituais como objetos de exposição e explicação.</li>
+                             <li class="flex items-start"><span class="bg-yellow-100 text-yellow-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">Avaliação</span> Avaliação da clareza e correção conceitual das apresentações na feira de ciências.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="cronograma" class="mb-16">
+                <h2 class="text-3xl font-bold mb-2">Cronograma de Execução</h2>
+                 <p class="text-stone-600 max-w-3xl mb-8">
+                    O gráfico a seguir apresenta a distribuição das fases do projeto ao longo de 12 meses. Passe o mouse sobre as barras para ver os detalhes de cada etapa.
+                </p>
+                <div class="bg-white p-6 rounded-lg border border-stone-200">
+                    <div class="chart-container">
+                        <canvas id="ganttChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="resultados" class="mb-16">
+                <h2 class="text-3xl font-bold mb-6">Resultados Esperados</h2>
+                <div class="space-y-4 max-w-4xl">
+                    <div class="accordion-item bg-white border border-stone-200 rounded-lg">
+                        <button class="accordion-header w-full text-left p-4 font-semibold flex justify-between items-center">
+                            <span>Modelo Pedagógico Inovador</span>
+                            <span class="text-xl transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="p-4 pt-0 text-stone-700">Estruturação de uma proposta pedagógica replicável que articula robótica e mapas conceituais, com guias de atividades e sugestões de avaliação, podendo ser adaptada por outras escolas e clubes de ciência.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white border border-stone-200 rounded-lg">
+                        <button class="accordion-header w-full text-left p-4 font-semibold flex justify-between items-center">
+                            <span>Desenvolvimento de Competências nos Alunos</span>
+                            <span class="text-xl transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="p-4 pt-0 text-stone-700">Melhora no raciocínio lógico, na capacidade de resolução de problemas, no trabalho em equipe e, crucialmente, na habilidade de organizar e comunicar conhecimento científico de forma clara e estruturada.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white border border-stone-200 rounded-lg">
+                        <button class="accordion-header w-full text-left p-4 font-semibold flex justify-between items-center">
+                            <span>Produções Científicas e de Divulgação</span>
+                            <span class="text-xl transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="p-4 pt-0 text-stone-700">Publicação de pelo menos um artigo em congresso ou periódico da área de Ensino de Ciências, além dos materiais de divulgação (vídeos, pôsteres) produzidos pelos alunos, que poderão ser compartilhados em repositórios educacionais.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="equipe" class="mb-16">
+                <h2 class="text-3xl font-bold mb-6">Equipe e Contato</h2>
+                <div class="bg-white p-8 rounded-lg border border-stone-200 max-w-4xl text-center">
+                    <p class="text-stone-700 mb-2">Este projeto será conduzido por pesquisadores e educadores com experiência em tecnologia educacional e ensino de ciências.</p>
+                    <p class="font-semibold">Para mais informações, entre em contato:</p>
+                    <a href="mailto:contato.pesquisa@email.com" class="text-blue-600 hover:underline">contato.pesquisa@email.com</a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const methodologyTabs = document.getElementById('methodology-tabs');
+            const methodologyContents = document.getElementById('methodology-content').querySelectorAll('.tab-content');
+
+            methodologyTabs.addEventListener('click', (event) => {
+                const targetButton = event.target.closest('button');
+                if (!targetButton) return;
+
+                const tabNumber = targetButton.dataset.tab;
+                
+                methodologyTabs.querySelectorAll('button').forEach(button => {
+                    button.classList.remove('active', 'text-blue-600');
+                    button.classList.add('text-stone-500');
+                });
+                
+                targetButton.classList.add('active', 'text-blue-600');
+                targetButton.classList.remove('text-stone-500');
+
+                methodologyContents.forEach(content => {
+                    if (content.dataset.tabContent === tabNumber) {
+                        content.classList.remove('hidden');
+                    } else {
+                        content.classList.add('hidden');
+                    }
+                });
+            });
+
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                const content = item.querySelector('.accordion-content');
+                const icon = header.querySelector('span:last-child');
+                
+                header.addEventListener('click', () => {
+                    const isOpen = content.classList.contains('open');
+                    
+                    document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+                    document.querySelectorAll('.accordion-header span:last-child').forEach(i => i.style.transform = 'rotate(0deg)');
+
+                    if (!isOpen) {
+                        content.classList.add('open');
+                        icon.style.transform = 'rotate(45deg)';
+                    }
+                });
+            });
+            
+            const ctx = document.getElementById('ganttChart').getContext('2d');
+            const ganttChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Diagnóstico', 'Intervenção', 'Análise', 'Divulgação', 'Relatório Final'],
+                    datasets: [{
+                        label: 'Duração (Meses)',
+                        data: [
+                            [1, 2], 
+                            [3, 8], 
+                            [9, 10],
+                            [11, 12],
+                            [11, 12]
+                        ],
+                        backgroundColor: [
+                            'rgba(59, 130, 246, 0.7)',
+                            'rgba(16, 185, 129, 0.7)',
+                            'rgba(249, 115, 22, 0.7)',
+                            'rgba(139, 92, 246, 0.7)',
+                            'rgba(239, 68, 68, 0.7)'
+                        ],
+                        borderColor: [
+                             'rgba(59, 130, 246, 1)',
+                            'rgba(16, 185, 129, 1)',
+                            'rgba(249, 115, 22, 1)',
+                            'rgba(139, 92, 246, 1)',
+                            'rgba(239, 68, 68, 1)'
+                        ],
+                        borderWidth: 1,
+                        barPercentage: 0.6,
+                        categoryPercentage: 0.8,
+                        borderSkipped: false,
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 12,
+                            title: {
+                                display: true,
+                                text: 'Meses do Projeto'
+                            },
+                            ticks: {
+                                stepSize: 1
+                            }
+                        },
+                        y: {
+                           grid: {
+                                display: false
+                           }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = context.raw;
+                                    return `Mês ${value[0]} a Mês ${value[1]}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const sections = document.querySelectorAll('main section');
+            const navLinks = document.querySelectorAll('#navbar a');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            navLinks.forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
